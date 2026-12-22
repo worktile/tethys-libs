@@ -15,7 +15,7 @@
   },
   "peerDependencies": {
     "@angular/cdk": "*",
-    "@tethys/cache": "^22.0.0"
+    "@tethys/cache": "*"
   },
   "devDependencies": {
     "@tethys/cache": "workspace:*"

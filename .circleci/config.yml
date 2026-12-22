@@ -16,7 +16,7 @@ jobs:
       - run:
           name: Enable pnpm
           command: |
-            corepack enable
+            sudo corepack enable
             corepack prepare pnpm@11.20.0 --activate
             pnpm --version
       - restore_cache:
