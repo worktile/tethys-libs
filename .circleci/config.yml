@@ -13,13 +13,19 @@ jobs:
           node --version
           google-chrome --version
           which google-chrome
+      - run:
+          name: Enable pnpm
+          command: |
+            sudo corepack enable
+            corepack prepare pnpm@11.20.0 --activate
+            pnpm --version
       - restore_cache:
-          key: tethys-libs-{{ .Branch }}-{{ checksum "yarn.lock" }}
-      - run: yarn install
+          key: tethys-libs-{{ .Branch }}-{{ checksum "pnpm-lock.yaml" }}
+      - run: pnpm install --frozen-lockfile
       - save_cache:
-          key: tethys-libs-{{ .Branch }}-{{ checksum "yarn.lock" }}
+          key: tethys-libs-{{ .Branch }}-{{ checksum "pnpm-lock.yaml" }}
           paths:
-            - ~/.cache/yarn
-      # - run: npm run lint
-      - run: npm run test -- --no-watch --no-progress --browsers=ChromeHeadlessCI --source-map=false
-      - run: npm run report-coverage
+            - ~/.local/share/pnpm/store
+      # - run: pnpm run lint
+      - run: pnpm test --no-watch --no-progress --browsers=ChromeHeadlessCI --source-map=false
+      - run: pnpm run report-coverage
