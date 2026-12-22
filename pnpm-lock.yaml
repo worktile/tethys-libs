@@ -131,6 +131,9 @@ importers:
       cpx:
         specifier: ^1.5.0
         version: 1.5.0(supports-color@8.1.1)
+      docsearch.js:
+        specifier: 2.6.3
+        version: 2.6.3(supports-color@8.1.1)
       eslint:
         specifier: ^8.39.0
         version: 8.57.1(supports-color@8.1.1)
@@ -176,6 +179,9 @@ importers:
       pretty-quick:
         specifier: ^4.0.0
         version: 4.2.2(prettier@3.8.0)
+      prismjs:
+        specifier: 1.30.0
+        version: 1.30.0
       shelljs:
         specifier: 0.8.4
         version: 0.8.4
