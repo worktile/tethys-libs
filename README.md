@@ -4,18 +4,16 @@ A set of foundational libs for tethys-pro.
 
 ```
 npm i @tethys/auth @tethys/cache --save
-// or 
+// or
 yarn add @tethys/auth @tethys/cache
-```
- ## Development
-
- ```
-yarn install    // install all deps or lerna bootstrap
-yarn release    // bump version for release
-yarn pub        // publish
+// or
+pnpm add @tethys/auth @tethys/cache
 ```
 
+## Development
 
-
-
-
+```
+pnpm install    // install all deps
+pnpm release    // bump version for release
+pnpm pub        // publish
+```

@@ -1,21 +1,35 @@
 module.exports = {
     allowBranch: ['master', 'release-*', 'release-auto-*'],
-    bumpFiles: [
-        'package.json',
-        './packages/auth/package.json',
-        './packages/cache/package.json',
+    bumpFiles: ['package.json'],
+    packages: [
         {
-            filename: './packages/components/version.ts',
-            type: 'code'
+            path: 'packages/auth',
+            bumpFiles: ['package.json'],
+            infile: 'CHANGELOG.md'
+        },
+        {
+            path: 'packages/cache',
+            bumpFiles: ['package.json'],
+            infile: 'CHANGELOG.md'
+        },
+        {
+            path: 'packages/components',
+            bumpFiles: [
+                'package.json',
+                {
+                    filename: 'version.ts',
+                    type: 'code'
+                }
+            ],
+            infile: 'CHANGELOG.md'
         }
     ],
     skip: {
-        changelog: true,
         confirm: true
     },
     commitAll: true,
     hooks: {
-        prepublish: 'yarn build',
-        postreleaseBranch: 'lerna version {{version}} && git add .'
+        prepublish: 'pnpm build',
+        postbump: 'git add .'
     }
 };

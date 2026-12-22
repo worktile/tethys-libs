@@ -14,7 +14,11 @@
     }
   },
   "peerDependencies": {
-    "@angular/cdk": "*"
+    "@angular/cdk": "*",
+    "@tethys/cache": "^22.0.0"
+  },
+  "devDependencies": {
+    "@tethys/cache": "workspace:*"
   },
   "repository": {
     "type": "git",
