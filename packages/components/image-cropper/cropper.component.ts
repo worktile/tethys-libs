@@ -63,7 +63,7 @@ export class ThyImageCropperComponent implements OnInit {
     readonly thyShape = input<ThyCropperShape>('rect');
 
     /**
-     * 设置放大缩小
+     * 相对初始适配尺寸的缩放倍率，`1` 表示回到图片刚载入时的大小
      */
     readonly thyScale = input<number, unknown>(1, { transform: numberAttribute });
 
@@ -110,16 +110,21 @@ export class ThyImageCropperComponent implements OnInit {
         ready: (event) => {
             this.loadingDone.set(true);
             (this.cropper as Cropper).crop();
+            this.captureBaseZoomRatio();
+            this.applySliderZoom(this.thyScale());
             return;
         }
     };
 
     cropperOptions!: ThyCropperOptions;
 
+    /** 图片初次适配容器后的 zoom 比例，滑块值相对它计算 */
+    private baseZoomRatio: number | null = null;
+
     constructor() {
         effect(() => {
             const scale = this.thyScale();
-            (this.cropper as Cropper)?.scale(scale);
+            this.applySliderZoom(scale);
         });
 
         effect(() => {
@@ -180,7 +185,24 @@ export class ThyImageCropperComponent implements OnInit {
             this.cropper.destroy();
             this.cropper = undefined;
         }
+        this.baseZoomRatio = null;
         this.cropper = new Cropper(image, this.cropperOptions);
+    }
+
+    private captureBaseZoomRatio() {
+        const canvasData = this.cropper?.getCanvasData();
+        if (canvasData?.naturalWidth) {
+            this.baseZoomRatio = canvasData.width / canvasData.naturalWidth;
+        } else {
+            this.baseZoomRatio = 1;
+        }
+    }
+
+    private applySliderZoom(scale: number) {
+        if (!this.cropper || this.baseZoomRatio == null || !Number.isFinite(scale)) {
+            return;
+        }
+        this.cropper.zoomTo(this.baseZoomRatio * scale);
     }
 
     onError(event?: Event) {
