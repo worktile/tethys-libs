@@ -109,6 +109,27 @@ describe('imageCropperComponent', () => {
             expect(component.imageCropper.loadingDone()).toEqual(true);
         });
 
+        it('should zoom relative to the initial fit ratio when slider scale changes', () => {
+            const zoomTo = jasmine.createSpy('zoomTo');
+            component.imageCropper.cropper = {
+                zoomTo,
+                getCanvasData: () => ({ width: 300, height: 300, naturalWidth: 1000, naturalHeight: 1000 })
+            } as unknown as Cropper;
+
+            (component.imageCropper as any).applySliderZoom(0.6);
+            expect(zoomTo).not.toHaveBeenCalled();
+
+            (component.imageCropper as any).captureBaseZoomRatio();
+            (component.imageCropper as any).applySliderZoom(1);
+            expect(zoomTo).toHaveBeenCalledWith(0.3);
+
+            (component.imageCropper as any).applySliderZoom(0.6);
+            expect(zoomTo).toHaveBeenCalledWith(0.18);
+
+            (component.imageCropper as any).applySliderZoom(1.5);
+            expect(zoomTo.calls.mostRecent().args[0]).toBeCloseTo(0.45, 5);
+        });
+
         it('should call cropDataChange when crop', (done: any) => {
             const canvas = document.createElement('canvas');
             const cropDataChangeSpy = spyOn(component, 'cropDataChange');
