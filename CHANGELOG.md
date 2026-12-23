@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [22.0.1](https://github.com/tethys-org/libs/compare/v22.0.0...v22.0.1) (2026-12-23)
+
+### Bug Fixes
+
+- **components:** map cropper slider to initial fit zoom [PC-T26256] ([#224](https://github.com/tethys-org/libs/issues/224)) ([56ad577](https://github.com/tethys-org/libs/commit/56ad57716fc333d087c8f4008b5b0c8af2f4fe73)), closes [#PC-27](https://github.com/tethys-org/libs/issues/PC-27)
+- update logo CDN and complete ngx-tethys v22 migrate leftovers ([#222](https://github.com/tethys-org/libs/issues/222)) ([5d8b011](https://github.com/tethys-org/libs/commit/5d8b01133404078e6ea2dcaa1554f3de1866b361))
+
 # [22.0.0](https://github.com/tethys-org/libs/compare/v22.0.0-next.0...v22.0.0) (2026-09-09)
 
 ### Bug Fixes
